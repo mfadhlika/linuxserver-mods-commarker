@@ -1,0 +1,26 @@
+#!/usr/bin/with-contenv bash
+
+## Ubuntu
+if [ -f /usr/bin/apt ]; then
+    for package in python3 python3-pip python3-opencv; do
+        if ! dpkg -s "${package}" >/dev/null 2>&1; then
+            PACKAGES="${package} ${PACKAGES}"
+        fi
+    done
+fi
+# Alpine
+if [ -f /sbin/apk ]; then
+    for package in python3 py3-pip py3-opencv; do
+        if ! apk info -e "${package}" >/dev/null 2>&1; then
+            PACKAGES="${package} ${PACKAGES}"
+        fi
+    done
+fi
+
+if [ -n "${PACKAGES}" ]; then
+    echo "${PACKAGES}" >> /mod-repo-packages-to-install.list
+    echo click pyyaml >> /mod-pip-packages-to-install.list
+    echo "**** Adding commarker dependencies to package install list ****"
+else
+    echo "**** rffmpeg dependencies already installed, skipping ****"
+fi
