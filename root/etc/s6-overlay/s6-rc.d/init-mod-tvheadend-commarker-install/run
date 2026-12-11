@@ -1,0 +1,6 @@
+#!/usr/bin/with-contenv bash
+
+if ! commarker >/dev/null 2>&1; then
+    echo "**** Installing commarker without dependencies ****"
+    pip install --no-dependencies https://github.com/mfadhlika/commarker/archive/refs/heads/main.zip
+fi
