@@ -23,8 +23,3 @@ if [ -n "${PACKAGES}" ]; then
 else
     echo "**** rffmpeg dependencies already installed, skipping ****"
 fi
-
-if ! commarker >/dev/null 2>&1; then
-    echo "**** Installing commarker without dependencies ****"
-    python3 -m pip install --no-dependencies https://github.com/mfadhlika/commarker/archive/refs/heads/main.zip
-fi
