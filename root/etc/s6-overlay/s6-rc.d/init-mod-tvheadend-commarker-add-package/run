@@ -19,7 +19,7 @@ fi
 
 if [ -n "${PACKAGES}" ]; then
     echo "${PACKAGES}" >> /mod-repo-packages-to-install.list
-    echo click pyyaml >> /mod-pip-packages-to-install.list
+    echo https://github.com/mfadhlika/commarker/archive/refs/heads/main.zip >> /mod-pip-packages-to-install.list
     echo "**** Adding commarker dependencies to package install list ****"
 else
     echo "**** rffmpeg dependencies already installed, skipping ****"
