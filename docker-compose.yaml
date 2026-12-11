@@ -4,7 +4,7 @@ services:
   tvheadend:
     image: 'lscr.io/linuxserver/tvheadend'
     environment:
-      DOCKER_MODS: 'ghcr.io/mfadhlika/linuxserver-mod-commarker'
+      DOCKER_MODS: 'ghcr.io/mfadhlika/linuxserver-mods-commarker:main'
     ports:
       - '127.0.0.1:9981:9981'
       - '127.0.0.1:9982:9982'
