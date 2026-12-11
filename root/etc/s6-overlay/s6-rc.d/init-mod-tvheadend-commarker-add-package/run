@@ -2,7 +2,7 @@
 
 ## Ubuntu
 if [ -f /usr/bin/apt ]; then
-    for package in python3 python3-pip python3-opencv; do
+    for package in python3 python3-pip python3-opencv python3-numpy; do
         if ! dpkg -s "${package}" >/dev/null 2>&1; then
             PACKAGES="${package} ${PACKAGES}"
         fi
@@ -10,7 +10,7 @@ if [ -f /usr/bin/apt ]; then
 fi
 # Alpine
 if [ -f /sbin/apk ]; then
-    for package in python3 py3-pip py3-opencv; do
+    for package in python3 py3-pip py3-opencv py3-numpy; do
         if ! apk info -e "${package}" >/dev/null 2>&1; then
             PACKAGES="${package} ${PACKAGES}"
         fi
