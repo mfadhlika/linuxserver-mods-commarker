@@ -2,12 +2,10 @@
 
 FROM ghcr.io/linuxserver/baseimage-alpine:3.23 AS buildstage
 
-ARG MOD_VERSION
 
 RUN \
     echo "**** install commarker ****" && \
     mkdir -p /root-layer/ && \
-    MOD_VERSION=${MOD_VERSION:-main} && \
     pip install --user "https://github.com/mfadhlika/commarker/archive/refs/heads/main.zip"
 
 # copy local files
