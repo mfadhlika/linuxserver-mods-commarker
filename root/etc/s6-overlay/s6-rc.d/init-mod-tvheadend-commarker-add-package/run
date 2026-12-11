@@ -26,5 +26,5 @@ fi
 
 if ! commarker >/dev/null 2>&1; then
     echo "**** Installing commarker without dependencies ****"
-    pip install --no-dependencies https://github.com/mfadhlika/commarker/archive/refs/heads/main.zip
+    python3 -m pip install --no-dependencies https://github.com/mfadhlika/commarker/archive/refs/heads/main.zip
 fi
